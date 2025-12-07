@@ -1,0 +1,26 @@
+{
+  "feature_names": [
+    "follower_count",
+    "account_age_days",
+    "previous_posts_count",
+    "post_length",
+    "hashtag_count",
+    "mention_count",
+    "has_link",
+    "hour_posted",
+    "day_of_week",
+    "sentiment_score",
+    "platform",
+    "content_type"
+  ],
+  "categorical_features": [
+    "platform",
+    "content_type"
+  ],
+  "metrics": {
+    "accuracy": 0.815,
+    "roc_auc": 0.7446937499999999,
+    "test_size": 1000,
+    "train_size": 4000
+  }
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Viral Predictor | AI-Powered Analytics</title>
+    <meta name="description" content="Predict if your social media posts will go viral using advanced machine learning algorithms">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Viral Predictor</h1>
+            </div>
+            <p class="tagline">AI-Powered Social Media Analytics</p>
+        </header>
+
+        <!-- Model Info Card -->
+        <div class="info-card glass-card">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Model Type</span>
+                    <span class="info-value" id="modelType">Random Forest</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Accuracy</span>
+                    <span class="info-value" id="modelAccuracy">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ROC-AUC</span>
+                    <span class="info-value" id="modelRocAuc">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="single">
+                <span class="tab-icon">📝</span>
+                Single Prediction
+            </button>
+            <button class="tab-btn" data-tab="batch">
+                <span class="tab-icon">📊</span>
+                Batch Analysis
+            </button>
+        </div>
+
+        <!-- Single Prediction Tab -->
+        <div class="tab-content active" id="single-tab">
+            <div class="prediction-card glass-card">
+                <h2 class="card-title">Predict Post Virality</h2>
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <!-- Platform & Content -->
+                        <div class="form-group">
+                            <label for="platform">Platform</label>
+                            <select id="platform" name="platform" required>
+                                <option value="">Select Platform</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="Twitter">Twitter</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="TikTok">TikTok</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="content_type">Content Type</label>
+                            <select id="content_type" name="content_type" required>
+                                <option value="">Select Type</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="text">Text</option>
+                                <option value="link">Link</option>
+                                <option value="poll">Poll</option>
+                            </select>
+                        </div>
+
+                        <!-- Account Stats -->
+                        <div class="form-group">
+                            <label for="follower_count">Follower Count</label>
+                            <input type="number" id="follower_count" name="follower_count" 
+                                   placeholder="e.g., 50000" required min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="account_age_days">Account Age (days)</label>
+                            <input type="number" id="account_age_days" name="account_age_days" 
+                                   placeholder="e.g., 730" required min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="previous_posts_count">Previous Posts</label>
+                            <input type="number" id="previous_posts_count" name="previous_posts_count" 
+                                   placeholder="e.g., 500" required min="0">
+                        </div>
+
+                        <!-- Post Features -->
+                        <div class="form-group">
+                            <label for="post_length">Post Length (characters)</label>
+                            <input type="number" id="post_length" name="post_length" 
+                                   placeholder="e.g., 150" required min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hashtag_count">Hashtag Count</label>
+                            <input type="number" id="hashtag_count" name="hashtag_count" 
+                                   placeholder="e.g., 8" required min="0" max="30">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mention_count">Mention Count</label>
+                            <input type="number" id="mention_count" name="mention_count" 
+                                   placeholder="e.g., 2" required min="0" max="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="has_link">Has Link?</label>
+                            <select id="has_link" name="has_link" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Timing -->
+                        <div class="form-group">
+                            <label for="hour_posted">Hour Posted (0-23)</label>
+                            <input type="number" id="hour_posted" name="hour_posted" 
+                                   placeholder="e.g., 18" required min="0" max="23">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="day_of_week">Day of Week</label>
+                            <select id="day_of_week" name="day_of_week" required>
+                                <option value="0">Monday</option>
+                                <option value="1">Tuesday</option>
+                                <option value="2">Wednesday</option>
+                                <option value="3">Thursday</option>
+                                <option value="4">Friday</option>
+                                <option value="5">Saturday</option>
+                                <option value="6">Sunday</option>
+                            </select>
+                        </div>
+
+                        <!-- Sentiment -->
+                        <div class="form-group form-group-full">
+                            <label for="sentiment_score">Sentiment Score (0-1)</label>
+                            <input type="number" id="sentiment_score" name="sentiment_score" 
+                                   placeholder="0.5" required min="0" max="1" step="0.01" value="0.5">
+                            <small>0 = Negative, 0.5 = Neutral, 1 = Positive</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Predict Virality</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Card -->
+            <div class="results-card glass-card" id="resultsCard" style="display: none;">
+                <h2 class="card-title">Prediction Results</h2>
+                
+                <div class="result-header">
+                    <div class="result-status" id="resultStatus">
+                        <span class="status-icon" id="statusIcon">✨</span>
+                        <span class="status-text" id="statusText">Will Go Viral!</span>
+                    </div>
+                </div>
+
+                <div class="probability-meter">
+                    <div class="meter-label">Viral Probability</div>
+                    <div class="meter-container">
+                        <div class="meter-fill" id="meterFill"></div>
+                        <div class="meter-percentage" id="meterPercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="confidence-score">
+                    <span class="confidence-label">Confidence Level</span>
+                    <span class="confidence-value" id="confidenceValue">0%</span>
+                </div>
+
+                <div class="result-details">
+                    <h3>Post Summary</h3>
+                    <div class="details-grid" id="detailsGrid">
+                        <!-- Details populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Prediction Tab -->
+        <div class="tab-content" id="batch-tab">
+            <div class="batch-card glass-card">
+                <h2 class="card-title">Batch Analysis</h2>
+                <p class="batch-description">Upload a CSV file with multiple posts to analyze them all at once.</p>
+
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="csvFile" accept=".csv" hidden>
+                    <div class="upload-icon">📁</div>
+                    <h3>Drop CSV file here</h3>
+                    <p>or click to browse</p>
+                    <small>Maximum file size: 16MB</small>
+                </div>
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span class="file-name" id="fileName"></span>
+                    <button class="btn-remove" id="removeFile">✕</button>
+                </div>
+
+                <button class="btn btn-primary" id="uploadBtn" style="display: none;">
+                    <span class="btn-text">Analyze Batch</span>
+                    <span class="btn-icon">📊</span>
+                </button>
+            </div>
+
+            <!-- Batch Results -->
+            <div class="batch-results-card glass-card" id="batchResultsCard" style="display: none;">
+                <h2 class="card-title">Batch Analysis Results</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Posts</span>
+                        <span class="stat-value" id="totalPosts">0</span>
+                    </div>
+                    <div class="stat-item stat-viral">
+                        <span class="stat-label">Predicted Viral</span>
+                        <span class="stat-value" id="viralPosts">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Not Viral</span>
+                        <span class="stat-value" id="notViralPosts">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Avg Probability</span>
+                        <span class="stat-value" id="avgProb">0%</span>
+                    </div>
+                </div>
+
+                <div class="top-posts">
+                    <h3>Top 10 Posts by Viral Probability</h3>
+                    <div class="posts-list" id="topPostsList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Analyzing...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
